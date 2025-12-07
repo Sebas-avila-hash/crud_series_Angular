@@ -1,0 +1,47 @@
+<h2>Gestión de Series</h2>
+
+<form (ngSubmit)="guardar()">
+
+  <input type="text"
+         placeholder="Título"
+         [(ngModel)]="serie.titulo"
+         name="titulo"
+         required>
+
+  <input type="number"
+         placeholder="Duración (minutos)"
+         [(ngModel)]="serie.duracion"
+         name="duracion"
+         required>
+
+  <input type="text"
+         placeholder="Género"
+         [(ngModel)]="serie.genero"
+         name="genero"
+         required>
+
+  <button type="submit">
+    {{ editando ? 'Actualizar' : 'Guardar' }}
+  </button>
+</form>
+
+<hr>
+
+<table border="1">
+  <tr>
+    <th>Título</th>
+    <th>Duración</th>
+    <th>Género</th>
+    <th>Acciones</th>
+  </tr>
+
+  <tr *ngFor="let s of series">
+    <td>{{ s.titulo }}</td>
+    <td>{{ s.duracion }}</td>
+    <td>{{ s.genero }}</td>
+    <td>
+      <button (click)="editar(s)">Editar</button>
+      <button (click)="eliminar(s._id)">Eliminar</button>
+    </td>
+  </tr>
+</table>
