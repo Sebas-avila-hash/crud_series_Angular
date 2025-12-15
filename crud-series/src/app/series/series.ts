@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Serie } from '../models/serie.model';
 import { SeriesService } from '../services/series-service';
 
@@ -11,33 +11,38 @@ import { SeriesService } from '../services/series-service';
 export class Series implements OnInit {
 
   series: Serie[] = [];
-  serie: Serie = { titulo: '', duracion: 0, genero: '' };
+  serie: Serie = { titulo: '', duracion: 0, genero: '' ,clasificacion: '',
+  anioEstreno: 0,calificacion: ''};
   editando = false;
 
-  constructor(private seriesService: SeriesService) {}
+  constructor(
+    private seriesService: SeriesService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit() {
-    this.obtenerSeries();
+    this.verCambios();
   }
 
-  obtenerSeries() {
+  verCambios() {
     this.seriesService.getSeries().subscribe(data => {
-      this.series = data;
+      this.series = data.filter(s => s.titulo && s.genero);
+      this.cdr.detectChanges(); 
     });
   }
 
   guardar() {
-    if (this.editando) {
-      this.seriesService.actualizarSerie(this.serie._id!, this.serie)
+    if (this.editando && this.serie._id) {
+      this.seriesService.actualizarSerie(this.serie._id, this.serie)
         .subscribe(() => {
-          this.obtenerSeries();
           this.resetearFormulario();
+          this.cdr.detectChanges();
         });
     } else {
       this.seriesService.crearSerie(this.serie)
         .subscribe(() => {
-          this.obtenerSeries();
           this.resetearFormulario();
+          this.cdr.detectChanges();
         });
     }
   }
@@ -45,15 +50,26 @@ export class Series implements OnInit {
   editar(serie: Serie) {
     this.serie = { ...serie };
     this.editando = true;
+    this.cdr.detectChanges();
   }
 
   eliminar(id?: string) {
     if (!id) return;
-    this.seriesService.eliminarSerie(id).subscribe(() => this.obtenerSeries());
+    this.seriesService.eliminarSerie(id).subscribe(() => {
+      this.cdr.detectChanges();
+    });
   }
 
   resetearFormulario() {
-    this.serie = { titulo: '', duracion: 0, genero: '' };
+    this.serie = { titulo: '', duracion: 0, genero: '',
+    clasificacion: '',
+    anioEstreno: 0,
+    calificacion: ''};
     this.editando = false;
   }
+
+  trackById(index: number, serie: Serie) {
+    return serie._id;
+  }
 }
+

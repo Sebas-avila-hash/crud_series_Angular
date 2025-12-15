@@ -1,4 +1,4 @@
 export const environment = {
 production: false,
-apiBaseUrl: 'https://crudcrud.com/api/69dd72a7c6174c2aba794841a76b9122'
+apiBaseUrl: 'https://crudcrud.com/api/6e3089f856e44e0fa3e9dc0ce1093310'
 };

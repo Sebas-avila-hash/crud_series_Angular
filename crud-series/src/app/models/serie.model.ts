@@ -3,4 +3,7 @@ _id?: string;
 titulo: string;
 duracion: Number;
 genero: string;
+clasificacion: string;
+anioEstreno: Number;
+calificacion: string;
 }

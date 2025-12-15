@@ -2,46 +2,86 @@
 
 <form (ngSubmit)="guardar()">
 
-  <input type="text"
-         placeholder="Título"
-         [(ngModel)]="serie.titulo"
-         name="titulo"
-         required>
+  <input
+    type="text"
+    placeholder="Título"
+    [(ngModel)]="serie.titulo"
+    name="titulo"
+    required
+  >
 
-  <input type="number"
-         placeholder="Duración (minutos)"
-         [(ngModel)]="serie.duracion"
-         name="duracion"
-         required>
+  <input
+    type="number"
+    placeholder="Duración"
+    [(ngModel)]="serie.duracion"
+    name="duracion"
+    required
+  >
 
-  <input type="text"
-         placeholder="Género"
-         [(ngModel)]="serie.genero"
-         name="genero"
-         required>
+  <input
+    type="text"
+    placeholder="Género"
+    [(ngModel)]="serie.genero"
+    name="genero"
+    required
+  >
+  <input
+  type="text"
+  placeholder="Clasificación (edad)"
+  [(ngModel)]="serie.clasificacion"
+  name="clasificacion"
+  required
+>
+
+<input
+  type="text"
+  placeholder="Año de estreno"
+  [(ngModel)]="serie.anioEstreno"
+  name="anioEstreno"
+  required
+>
+
+<input
+  type="text"
+  placeholder="Calificación"
+  [(ngModel)]="serie.calificacion"
+  name="calificacion"
+  required
+>
 
   <button type="submit">
     {{ editando ? 'Actualizar' : 'Guardar' }}
   </button>
+
+  <button type="button" (click)="verCambios()">
+    Ver cambios
+  </button>
+
 </form>
 
 <hr>
 
 <table border="1">
   <tr>
-    <th>Título</th>
-    <th>Duración</th>
-    <th>Género</th>
-    <th>Acciones</th>
+    <th>TÍTULO</th>
+    <th>DURACIÓN</th>
+    <th>GÉNERO</th>
+    <th>CLASIFICACIÓN</th>
+    <th>AÑO ESTRENO</th>
+    <th>CALIFICACIÓN</th>
+    <th>ACCIONES</th>
   </tr>
 
-  <tr *ngFor="let s of series">
+  <tr *ngFor="let s of series; trackBy: trackById">
     <td>{{ s.titulo }}</td>
     <td>{{ s.duracion }}</td>
     <td>{{ s.genero }}</td>
+    <td>{{ s.clasificacion }}</td>
+  <td>{{ s.anioEstreno }}</td>
+  <td>{{ s.calificacion }}</td>
     <td>
-      <button (click)="editar(s)">Editar</button>
-      <button (click)="eliminar(s._id)">Eliminar</button>
+      <button type="button" (click)="editar(s)">Editar</button>
+      <button type="button" (click)="eliminar(s._id)">Eliminar</button>
     </td>
   </tr>
 </table>
